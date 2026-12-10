@@ -75,12 +75,10 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "latest"
-          cache: npm
-          cache-dependency-path: profile/package-lock.json
 
-      # Install the profile's locked build dependencies.
+      # Install the latest dependency versions allowed by package.json.
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       # Read the profile name and version from profile.yaml. Use the base
       # specification's major and minor version for the documentation path.
