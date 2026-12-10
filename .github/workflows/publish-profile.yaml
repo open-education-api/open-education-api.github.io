@@ -116,14 +116,14 @@ jobs:
 
       # Merge the profile overlays into the OEAPI source tree.
       - name: Generate profile sources
-        run: node overlay-merger.js "$PROFILE_DIRECTORY"
+        run: node base/oeapi/scripts/overlay-merger.js "$PROFILE_DIRECTORY"
 
       # Build the bundles and the Zudoku site. The builder adds info.version
       # to the downloadable YAML and JSON filenames.
       - name: Build profile and Zudoku site
         run: |
           mkdir -p build
-          node base/oeapi/build_oeapi.js "$PROFILE_DIRECTORY/generated/spec.yaml" \
+          node base/oeapi/scripts/build_oeapi.js "$PROFILE_DIRECTORY/generated/spec.yaml" \
             "build/$PROFILE_NAME.json" "build/$PROFILE_NAME.yaml" \
             "build/$PROFILE_NAME.zudoku.json" \
             "/$SITE_PATH"
