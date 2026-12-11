@@ -1,0 +1,1 @@
+{"version":3,"file":"constants-DezTRlnT.js","names":["CIRCULAR_REF","SCHEMA_REF_PREFIX"],"sources":["../../../../../../node_modules/zudoku/src/lib/oas/graphql/constants.ts"],"sourcesContent":["export const CIRCULAR_REF = \"$[Circular Reference]\";\nexport const SCHEMA_REF_PREFIX = \"$ref:\";\n"],"ignoreList":[0],"mappings":"AAAA,IAAaA,EAAe,wBACfC,EAAoB,Q"}

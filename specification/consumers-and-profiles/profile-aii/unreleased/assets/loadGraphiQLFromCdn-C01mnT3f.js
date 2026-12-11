@@ -1,0 +1,1 @@
+export{r as loadGraphiQLFromCdn}from"./loadGraphiQLFromCdn-C73zODRH.js";

@@ -1,0 +1,2 @@
+import{n as e,r as t,t as n}from"./dist-CbixWq7j.js";import{t as r}from"./jsx-runtime-lTuChwRC.js";var i=r();function a({...e}){return(0,i.jsx)(n,{"data-slot":`collapsible`,...e})}function o({...e}){return(0,i.jsx)(t,{"data-slot":`collapsible-trigger`,...e})}function s({...t}){return(0,i.jsx)(e,{"data-slot":`collapsible-content`,...t})}export{s as n,o as r,a as t};
+//# sourceMappingURL=Collapsible-BY0WxMZE.js.map

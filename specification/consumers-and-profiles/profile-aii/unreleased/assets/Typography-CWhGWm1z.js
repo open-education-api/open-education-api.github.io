@@ -1,0 +1,2 @@
+import{t as e}from"./cn-D0T3A-kS.js";import{t}from"./jsx-runtime-lTuChwRC.js";var n=t(),r=`prose dark:prose-invert typography`,i=({className:t,...i})=>(0,n.jsx)(`div`,{className:e(r,t),...i});export{i as t};
+//# sourceMappingURL=Typography-CWhGWm1z.js.map

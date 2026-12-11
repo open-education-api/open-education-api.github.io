@@ -1,0 +1,2 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{t}from"./react-CaKr0epQ.js";var n=e(t(),1),r=()=>()=>{},i=()=>(0,n.useSyncExternalStore)(r,()=>`client`,()=>`server`)===`client`,a=e=>i()?e.children:e.fallback;export{i as n,a as t};
+//# sourceMappingURL=ClientOnly-s5RVTfn7.js.map

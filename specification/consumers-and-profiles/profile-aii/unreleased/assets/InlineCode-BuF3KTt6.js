@@ -1,0 +1,2 @@
+import{t as e}from"./cn-D0T3A-kS.js";import{t}from"./jsx-runtime-lTuChwRC.js";var n=t(),r=({className:t,...r})=>(0,n.jsx)(`code`,{className:e(`font-mono border p-1 py-0.5 rounded-sm bg-border/50 dark:bg-border/70 wrap-anywhere`,t),...r});export{r as t};
+//# sourceMappingURL=InlineCode-BuF3KTt6.js.map

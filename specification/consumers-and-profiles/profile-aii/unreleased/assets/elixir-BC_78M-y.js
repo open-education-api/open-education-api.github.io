@@ -1,0 +1,2 @@
+import{t as e}from"./jsx-runtime-lTuChwRC.js";var t=e(),n=e=>(0,t.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:`1em`,height:`1em`,viewBox:`0 0 24 24`,...e,children:[(0,t.jsx)(`title`,{children:`Elixir`}),(0,t.jsx)(`path`,{fill:`currentColor`,d:`M19.793 16.575c0 3.752-2.927 7.426-7.743 7.426-5.249 0-7.843-3.71-7.843-8.29 0-5.21 3.892-12.952 8-15.647a.397.397 0 0 1 .61.371 9.72 9.72 0 0 0 1.694 6.518c.522.795 1.092 1.478 1.763 2.352.94 1.227 1.637 1.906 2.644 3.842l.015.028a7.1 7.1 0 0 1 .86 3.4`})]});export{n as default};
+//# sourceMappingURL=elixir-BC_78M-y.js.map
