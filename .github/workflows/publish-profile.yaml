@@ -1,0 +1,177 @@
+# Publishes a profile's documentation, OpenAPI bundles and Zudoku site.
+#
+# Usage
+# Run from a profile repository with a GitHub App token with Actions write access.
+# gh workflow run publish-profile.yaml \
+#   --repo open-education-api/open-education-api.github.io --ref main \
+#   -f repository="${GITHUB_REPOSITORY#*/}" \
+#   -f branch="$GITHUB_REF_NAME" -f sha="$GITHUB_SHA"
+#
+# The profile repository supplies documentation/, one */profile.yaml,
+# base/oeapi and the Zudoku configuration.
+# The publishing App needs Contents write access.
+#
+# Publication paths
+# For main, both version directories below are named unreleased.
+#   Documentation: <oeapi-version>/implementation/consumers-and-profiles/<profile>/
+#   Bundles:       specification/consumers-and-profiles/<profile>/<profile-version>/source/
+#   Zudoku:        specification/consumers-and-profiles/<profile>/<profile-version>/
+#
+name: Publish profile
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Profile repository name, for example profile-aii
+        required: true
+        type: string
+      branch:
+        description: Source branch in the profile repository
+        required: true
+        type: string
+      sha:
+        description: Exact source commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: publish-profiles
+      queue: max
+    env:
+      SOURCE_REPOSITORY: ${{ inputs.repository }}
+      SOURCE_BRANCH: ${{ inputs.branch }}
+      SOURCE_SHA: ${{ inputs.sha }}
+    defaults:
+      run:
+        working-directory: profile
+    steps:
+      # Validate the repository, publication branch and commit SHA supplied by the caller.
+      - name: Validate publication request
+        working-directory: .
+        run: |
+          [[ "$SOURCE_REPOSITORY" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_BRANCH" == main || "$SOURCE_BRANCH" == release/* ]]
+          git check-ref-format "refs/heads/$SOURCE_BRANCH"
+
+      # Check out the profile and the exact OEAPI revision recorded in its submodule.
+      - name: Check out profile
+        uses: actions/checkout@v6
+        with:
+          repository: open-education-api/${{ inputs.repository }}
+          ref: ${{ inputs.sha }}
+          path: profile
+          submodules: true
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "latest"
+
+      # Install the latest dependency versions allowed by package.json.
+      - name: Install dependencies
+        run: npm install
+
+      # Read the profile name and version from profile.yaml. Use the base
+      # specification's major and minor version for the documentation path.
+      - name: Determine publication paths
+        run: |
+          metadata=(*/profile.yaml)
+          [[ ${#metadata[@]} == 1 && -f "${metadata[0]}" ]]
+          directory=${metadata[0]%/profile.yaml}
+
+          name=$(yq -e '.profileName' "${metadata[0]}")
+          version=$(yq -e '.profileVersion' "${metadata[0]}")
+          base=$(yq -e '.info.version' base/oeapi/source/spec.yaml)
+
+          [[ "$directory" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+          [[ "$name" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+          [[ "$version" =~ ^v[0-9]+(\.[0-9]+)+(-[a-zA-Z0-9.-]+)?$ ]]
+          [[ "$base" =~ ^v?([0-9]+\.[0-9]+)([.-]|$) ]]
+          documentation_root="v${BASH_REMATCH[1]}"
+          publication_version="$version"
+          if [[ "$SOURCE_BRANCH" == main ]]; then
+            documentation_root=unreleased
+            publication_version=unreleased
+          fi
+
+          {
+            echo "PROFILE_DIRECTORY=$directory"
+            echo "PROFILE_NAME=$name"
+            echo "PROFILE_VERSION=$version"
+            echo "DOCUMENTATION_ROOT=$documentation_root"
+            echo "SITE_PATH=specification/consumers-and-profiles/$name/$publication_version"
+            echo "DOCUMENTATION_PATH=$documentation_root/implementation/consumers-and-profiles/$name"
+          } >> "$GITHUB_ENV"
+
+      # Merge the profile overlays into the OEAPI source tree.
+      - name: Generate profile sources
+        run: node base/oeapi/scripts/overlay-merger.js "$PROFILE_DIRECTORY"
+
+      # Build the bundles and the Zudoku site. The builder adds info.version
+      # to the downloadable YAML and JSON filenames.
+      - name: Build profile and Zudoku site
+        run: |
+          mkdir -p build
+          node base/oeapi/scripts/build_oeapi.js "$PROFILE_DIRECTORY/generated/spec.yaml" \
+            "build/$PROFILE_NAME.json" "build/$PROFILE_NAME.yaml" \
+            "build/$PROFILE_NAME.zudoku.json" \
+            "/$SITE_PATH"
+
+      # Use the website's publishing App so that a push can trigger GitHub Pages.
+      - name: Create publishing token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.OEAPI_APP_PUBLISH_CLIENT_ID }}
+          private-key: ${{ secrets.OEAPI_APP_PUBLISH_SECRET }}
+          owner: open-education-api
+          repositories: open-education-api.github.io
+          permission-contents: write
+
+      # Start from the latest website commit and keep the App token for the push.
+      - name: Check out documentation site
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: website
+          token: ${{ steps.app-token.outputs.token }}
+
+      # Publish the documentation and specification together in a single commit.
+      - name: Publish profile
+        working-directory: website
+        run: |
+          set -euo pipefail
+          owner_file="$SITE_PATH/.publication-repository"
+
+          # Each specification URL belongs to one profile repository.
+          test -d "$DOCUMENTATION_ROOT"
+          if [[ -e "$SITE_PATH" && "$(cat "$owner_file" 2>/dev/null)" != "$SOURCE_REPOSITORY" ]]; then
+            echo "::error::The publication path $SITE_PATH is already in use."
+            exit 1
+          fi
+
+          # Synchronise the documentation and the site, including its source/ bundles.
+          mkdir -p "$DOCUMENTATION_PATH" "$SITE_PATH"
+          rsync -r --delete ../profile/documentation/ "$DOCUMENTATION_PATH/"
+          rsync -r --delete "../profile/dist/$SITE_PATH/" "$SITE_PATH/"
+          mkdir -p "$SITE_PATH/source"
+          cp "../profile/build/$PROFILE_NAME"-*.{yaml,json} "$SITE_PATH/source/"
+          printf '%s\n' "$SOURCE_REPOSITORY" > "$owner_file"
+          git add -- "$DOCUMENTATION_PATH" "$SITE_PATH"
+
+          # Push both destinations in one commit, skipping an unchanged publication.
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish $PROFILE_NAME $PROFILE_VERSION from $SOURCE_SHA"
+          git push origin HEAD:main
+          
