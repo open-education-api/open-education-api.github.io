@@ -74,7 +74,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: "latest"
+          node-version: "node"
 
       # Install the latest dependency versions allowed by package.json.
       - name: Install dependencies
