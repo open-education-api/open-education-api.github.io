@@ -14,7 +14,7 @@
 # Publication paths
 # For main, both version directories below are named unreleased.
 #   Documentation: <oeapi-version>/implementation/consumers-and-profiles/<profile>/
-#   Bundles:       specification/consumers-and-profiles/<profile>/<profile-version>/source/
+#   Bundles:       specification/consumers-and-profiles/<profile>/<profile-version>/
 #   Zudoku:        specification/consumers-and-profiles/<profile>/<profile-version>/
 #
 name: Publish profile
@@ -159,12 +159,11 @@ jobs:
             exit 1
           fi
 
-          # Synchronise the documentation and the site, including its source/ bundles.
+          # Synchronise the documentation and the site, including its bundles.
           mkdir -p "$DOCUMENTATION_PATH" "$SITE_PATH"
           rsync -r --delete ../profile/documentation/ "$DOCUMENTATION_PATH/"
           rsync -r --delete "../profile/dist/$SITE_PATH/" "$SITE_PATH/"
-          mkdir -p "$SITE_PATH/source"
-          cp "../profile/build/$PROFILE_NAME"-*.{yaml,json} "$SITE_PATH/source/"
+          cp "../profile/build/$PROFILE_NAME"-*.{yaml,json} "$SITE_PATH/"
           printf '%s\n' "$SOURCE_REPOSITORY" > "$owner_file"
           git add -- "$DOCUMENTATION_PATH" "$SITE_PATH"
 
