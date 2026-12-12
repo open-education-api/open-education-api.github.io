@@ -2,8 +2,8 @@
 
 OpenAPI (fka Swagger) specification for the Open Education API, profile AII.
 
-The specification can be downloaded as a whole in <a href="../profile-aii-v0.1.yaml" download>yaml</a>
-and in <a href="../profile-aii-v0.1.json" download>json</a>
+The specification can be downloaded as a whole in <a href="./profile-aii-v0.1.yaml" download>yaml</a>
+and in <a href="./profile-aii-v0.1.json" download>json</a>
 
 This profile describes how the [Open Education API (OEAPI)](https://oeapi.eu) is used for AII.
 It is built on top of OEAPI version 6 and adds, restricts or removes attributes where AII needs it.

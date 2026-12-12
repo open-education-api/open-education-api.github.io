@@ -1434,7 +1434,7 @@
     ]
   },
   "docs/background.mdx": {
-    "file": "assets/background-CFiQKdG2.js",
+    "file": "assets/background-9kivFr3p.js",
     "name": "background",
     "src": "docs/background.mdx",
     "isDynamicEntry": true,
@@ -1444,7 +1444,7 @@
     ]
   },
   "docs/changelog.mdx": {
-    "file": "assets/changelog-C4TDehlQ.js",
+    "file": "assets/changelog-W_lPRYeq.js",
     "name": "changelog",
     "src": "docs/changelog.mdx",
     "isDynamicEntry": true,
@@ -1454,7 +1454,7 @@
     ]
   },
   "docs/examples.mdx": {
-    "file": "assets/examples-lAftFGHB.js",
+    "file": "assets/examples-BVqF7VJH.js",
     "name": "examples",
     "src": "docs/examples.mdx",
     "isDynamicEntry": true,
@@ -1464,7 +1464,7 @@
     ]
   },
   "docs/mapping-rio.mdx": {
-    "file": "assets/mapping-rio-BcyQ5ebl.js",
+    "file": "assets/mapping-rio-CWmbn65K.js",
     "name": "mapping-rio",
     "src": "docs/mapping-rio.mdx",
     "isDynamicEntry": true,
@@ -1474,7 +1474,7 @@
     ]
   },
   "docs/processes/programme-publication.mdx": {
-    "file": "assets/programme-publication-ot57FiAr.js",
+    "file": "assets/programme-publication-D4Zb3q7w.js",
     "name": "programme-publication",
     "src": "docs/processes/programme-publication.mdx",
     "isDynamicEntry": true,
@@ -1484,7 +1484,7 @@
     ]
   },
   "index.mdx": {
-    "file": "assets/profile-qE6DsR1v.js",
+    "file": "assets/profile-LCBgC4np.js",
     "name": "profile",
     "src": "index.mdx",
     "isDynamicEntry": true,
@@ -1493,10 +1493,10 @@
       "_lib-BttBLMlh.js"
     ]
   },
-  "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797075244574": {
+  "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797077139120": {
     "file": "assets/api-profile-aii.zudoku.json-D9QKhGU0.js",
     "name": "api-profile-aii.zudoku.json",
-    "src": "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797075244574",
+    "src": "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797077139120",
     "isDynamicEntry": true
   },
   "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-ext-wght-normal.woff2": {
@@ -2613,7 +2613,7 @@
     ]
   },
   "node_modules/zudoku/src/app/entry.client.tsx": {
-    "file": "assets/entry.client-DfBFVyzB.js",
+    "file": "assets/entry.client-4eaHTKbU.js",
     "name": "entry.client",
     "src": "node_modules/zudoku/src/app/entry.client.tsx",
     "isEntry": true,
@@ -2669,7 +2669,7 @@
       "_sidebarStore-BI98X_q7.js"
     ],
     "dynamicImports": [
-      "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797075244574",
+      "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797077139120",
       "node_modules/zudoku/src/lib/plugins/markdown/MdxPage.tsx",
       "index.mdx",
       "docs/mapping-rio.mdx",
