@@ -1050,8 +1050,8 @@
       "_createLucideIcon-dpyInQuO.js"
     ]
   },
-  "_gql-03u1lJwz.js": {
-    "file": "assets/gql-03u1lJwz.js",
+  "_gql-fCVA7XP7.js": {
+    "file": "assets/gql-fCVA7XP7.js",
     "name": "gql",
     "imports": [
       "_Heading-ZUvDBkzw.js",
@@ -1062,7 +1062,7 @@
       "_copy-souHI26G.js",
       "_chevron-down-Df01jMdb.js",
       "_Select-BfPGEQc9.js",
-      "_openapi-DSRHJntV.js",
+      "_openapi-BnPCWJsw.js",
       "_ViewportAnchorContext-DheOFnmb.js",
       "_DropdownMenu-BMV4qu2I.js",
       "_Button-DFgRuLzE.js",
@@ -1211,8 +1211,8 @@
       "node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/cynefin-OW5HDTMX.mjs"
     ]
   },
-  "_openapi-DSRHJntV.js": {
-    "file": "assets/openapi-DSRHJntV.js",
+  "_openapi-BnPCWJsw.js": {
+    "file": "assets/openapi-BnPCWJsw.js",
     "name": "openapi",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
@@ -1413,13 +1413,13 @@
       "_dist-DUEm_yE7.js"
     ]
   },
-  "_useWarmupSchema-Ct1FrIQl.js": {
-    "file": "assets/useWarmupSchema-Ct1FrIQl.js",
+  "_useWarmupSchema-4xDLehI8.js": {
+    "file": "assets/useWarmupSchema-4xDLehI8.js",
     "name": "useWarmupSchema",
     "imports": [
       "_useQuery-C80RmBxz.js",
-      "_openapi-DSRHJntV.js",
-      "_gql-03u1lJwz.js"
+      "_openapi-BnPCWJsw.js",
+      "_gql-fCVA7XP7.js"
     ]
   },
   "_utils-BldaduoT.js": {
@@ -1434,7 +1434,7 @@
     ]
   },
   "docs/background.mdx": {
-    "file": "assets/background-BVrABUmv.js",
+    "file": "assets/background-LEpcKlCK.js",
     "name": "background",
     "src": "docs/background.mdx",
     "isDynamicEntry": true,
@@ -1444,7 +1444,7 @@
     ]
   },
   "docs/changelog.mdx": {
-    "file": "assets/changelog-DJgM3wlE.js",
+    "file": "assets/changelog-DG2Yumqx.js",
     "name": "changelog",
     "src": "docs/changelog.mdx",
     "isDynamicEntry": true,
@@ -1454,7 +1454,7 @@
     ]
   },
   "docs/examples.mdx": {
-    "file": "assets/examples-12FHP5iM.js",
+    "file": "assets/examples-EfuqQl9A.js",
     "name": "examples",
     "src": "docs/examples.mdx",
     "isDynamicEntry": true,
@@ -1464,7 +1464,7 @@
     ]
   },
   "docs/mapping-rio.mdx": {
-    "file": "assets/mapping-rio-j8Y8oyOs.js",
+    "file": "assets/mapping-rio-BPplGeqg.js",
     "name": "mapping-rio",
     "src": "docs/mapping-rio.mdx",
     "isDynamicEntry": true,
@@ -1474,7 +1474,7 @@
     ]
   },
   "docs/processes/programme-publication.mdx": {
-    "file": "assets/programme-publication-B3HkngWw.js",
+    "file": "assets/programme-publication-DI0e3CME.js",
     "name": "programme-publication",
     "src": "docs/processes/programme-publication.mdx",
     "isDynamicEntry": true,
@@ -1484,7 +1484,7 @@
     ]
   },
   "index.mdx": {
-    "file": "assets/profile-CkOiqY4K.js",
+    "file": "assets/profile-BOwP5-vv.js",
     "name": "profile",
     "src": "index.mdx",
     "isDynamicEntry": true,
@@ -1493,10 +1493,10 @@
       "_lib-BttBLMlh.js"
     ]
   },
-  "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797001858722": {
+  "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797070008397": {
     "file": "assets/api-profile-aii.zudoku.json-D9QKhGU0.js",
     "name": "api-profile-aii.zudoku.json",
-    "src": "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797001858722",
+    "src": "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797070008397",
     "isDynamicEntry": true
   },
   "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-ext-wght-normal.woff2": {
@@ -2613,7 +2613,7 @@
     ]
   },
   "node_modules/zudoku/src/app/entry.client.tsx": {
-    "file": "assets/entry.client-BgMhBe-u.js",
+    "file": "assets/entry.client-BgzKBgtY.js",
     "name": "entry.client",
     "src": "node_modules/zudoku/src/app/entry.client.tsx",
     "isEntry": true,
@@ -2631,7 +2631,7 @@
       "_components-TsdPOR3K.js",
       "_dist-CbixWq7j.js",
       "_jsx-runtime-lTuChwRC.js",
-      "_openapi-DSRHJntV.js",
+      "_openapi-BnPCWJsw.js",
       "_preload-helper-CRzLMJPS.js",
       "_utils-BldaduoT.js",
       "_lib-BttBLMlh.js",
@@ -2669,7 +2669,7 @@
       "_sidebarStore-BI98X_q7.js"
     ],
     "dynamicImports": [
-      "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797001858722",
+      "node_modules/.zudoku/processed/api-profile-aii.zudoku.json.js?d=1797070008397",
       "node_modules/zudoku/src/lib/plugins/markdown/MdxPage.tsx",
       "index.mdx",
       "docs/mapping-rio.mdx",
@@ -3141,7 +3141,7 @@
     ]
   },
   "node_modules/zudoku/src/lib/plugins/openapi/McpCatalog.tsx": {
-    "file": "assets/McpCatalog-CM_UZ4o4.js",
+    "file": "assets/McpCatalog-CX-_rDWs.js",
     "name": "McpCatalog",
     "src": "node_modules/zudoku/src/lib/plugins/openapi/McpCatalog.tsx",
     "isDynamicEntry": true,
@@ -3153,7 +3153,7 @@
       "_react-CaKr0epQ.js",
       "_lib-Csp2nZ9O.js",
       "_Markdown-Cc3vfX1s.js",
-      "_gql-03u1lJwz.js",
+      "_gql-fCVA7XP7.js",
       "_state-ghf9JALN.js",
       "_Badge-Bl8lNEbS.js",
       "_Button-DFgRuLzE.js",
@@ -3164,11 +3164,11 @@
       "_jsx-runtime-lTuChwRC.js",
       "_Select-BfPGEQc9.js",
       "_sanitizeMarkdownForMetatag-qCEHUxvA.js",
-      "_openapi-DSRHJntV.js"
+      "_openapi-BnPCWJsw.js"
     ]
   },
   "node_modules/zudoku/src/lib/plugins/openapi/OasProvider.tsx": {
-    "file": "assets/OasProvider-DU6E7lVw.js",
+    "file": "assets/OasProvider-P-ZWGgF7.js",
     "name": "OasProvider",
     "src": "node_modules/zudoku/src/lib/plugins/openapi/OasProvider.tsx",
     "isDynamicEntry": true,
@@ -3177,12 +3177,12 @@
       "_react-CaKr0epQ.js",
       "_components-TsdPOR3K.js",
       "_joinUrl-4rgNjnq7.js",
-      "_openapi-DSRHJntV.js",
+      "_openapi-BnPCWJsw.js",
       "_jsx-runtime-lTuChwRC.js"
     ]
   },
   "node_modules/zudoku/src/lib/plugins/openapi/OperationList.tsx": {
-    "file": "assets/OperationList-fQK2-lOO.js",
+    "file": "assets/OperationList-moxLHjuW.js",
     "name": "OperationList",
     "src": "node_modules/zudoku/src/lib/plugins/openapi/OperationList.tsx",
     "isDynamicEntry": true,
@@ -3193,10 +3193,10 @@
       "_components-TsdPOR3K.js",
       "_utils-BldaduoT.js",
       "_Markdown-Cc3vfX1s.js",
-      "_gql-03u1lJwz.js",
+      "_gql-fCVA7XP7.js",
       "_schemas-XSOqe8-0.js",
       "_Pagination-CAGoiYbD.js",
-      "_openapi-DSRHJntV.js",
+      "_openapi-BnPCWJsw.js",
       "_copy-souHI26G.js",
       "_createLucideIcon-dpyInQuO.js",
       "_react-CaKr0epQ.js",
@@ -3230,7 +3230,7 @@
       "_Dialog-Bq9iLBaw.js",
       "_Collapsible-BY0WxMZE.js",
       "_ViewportAnchorContext-DheOFnmb.js",
-      "_useWarmupSchema-Ct1FrIQl.js"
+      "_useWarmupSchema-4xDLehI8.js"
     ],
     "dynamicImports": [
       "node_modules/zudoku/src/lib/components/Markdown.tsx",
@@ -3239,7 +3239,7 @@
     ]
   },
   "node_modules/zudoku/src/lib/plugins/openapi/SchemaInfo.tsx": {
-    "file": "assets/SchemaInfo-gOwXdLRt.js",
+    "file": "assets/SchemaInfo-8h7e5BUg.js",
     "name": "SchemaInfo",
     "src": "node_modules/zudoku/src/lib/plugins/openapi/SchemaInfo.tsx",
     "isDynamicEntry": true,
@@ -3255,20 +3255,20 @@
       "_Separator-fSPbYnAB.js",
       "_Markdown-Cc3vfX1s.js",
       "_sidebarStore-BI98X_q7.js",
-      "_gql-03u1lJwz.js",
+      "_gql-fCVA7XP7.js",
       "_Button-DFgRuLzE.js",
       "_Card-Cphw1uiE.js",
       "_Item-B6wsGH5a.js",
       "_Popover-iCeSk08N.js",
       "_cn-D0T3A-kS.js",
       "_slugify-bXvLWs_E.js",
-      "_openapi-DSRHJntV.js",
-      "_useWarmupSchema-Ct1FrIQl.js",
+      "_openapi-BnPCWJsw.js",
+      "_useWarmupSchema-4xDLehI8.js",
       "_jsx-runtime-lTuChwRC.js"
     ]
   },
   "node_modules/zudoku/src/lib/plugins/openapi/SchemaList.tsx": {
-    "file": "assets/SchemaList-DpxAFxT-.js",
+    "file": "assets/SchemaList-xirEl2WM.js",
     "name": "SchemaList",
     "src": "node_modules/zudoku/src/lib/plugins/openapi/SchemaList.tsx",
     "isDynamicEntry": true,
@@ -3279,9 +3279,9 @@
       "_Button-DFgRuLzE.js",
       "_Collapsible-BY0WxMZE.js",
       "_Toc-DhB8hAXh.js",
-      "_gql-03u1lJwz.js",
+      "_gql-fCVA7XP7.js",
       "_slugify-bXvLWs_E.js",
-      "_openapi-DSRHJntV.js",
+      "_openapi-BnPCWJsw.js",
       "_SchemaView-6XtQXUcL.js",
       "_jsx-runtime-lTuChwRC.js"
     ]
