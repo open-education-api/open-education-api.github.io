@@ -112,19 +112,9 @@ jobs:
             echo "DOCUMENTATION_PATH=$documentation_root/implementation/consumers-and-profiles/$name"
           } >> "$GITHUB_ENV"
 
-      # Merge the profile overlays into the OEAPI source tree.
-      - name: Generate profile sources
-        run: node base/oeapi/scripts/overlay-merger.js "$PROFILE_DIRECTORY"
-
-      # Build the bundles and the Zudoku site. The builder adds info.version
-      # to the downloadable YAML and JSON filenames.
+      # Merge the profile overlays and build the bundles and the Zudoku site.
       - name: Build profile and Zudoku site
-        run: |
-          mkdir -p build
-          node base/oeapi/scripts/build_oeapi.js "$PROFILE_DIRECTORY/generated/spec.yaml" \
-            "build/$PROFILE_NAME.json" "build/$PROFILE_NAME.yaml" \
-            "build/$PROFILE_NAME.zudoku.json" \
-            "/$SITE_PATH"
+        run: npm run build -- "/$SITE_PATH"
 
       # Use the website's publishing App so that a push can trigger GitHub Pages.
       - name: Create publishing token
